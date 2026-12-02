@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "CART3R CITY - prototype original de jeu en monde ouvert",
+  "Modules": [
+    {
+      "Name": "CART3R_CITY",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
