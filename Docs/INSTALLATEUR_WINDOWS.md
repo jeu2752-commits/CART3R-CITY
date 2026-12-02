@@ -1,18 +1,15 @@
-# Générer l'installateur Windows (.exe)
+# Export Windows et GitHub Releases
 
-Le dépôt contient un pipeline GitHub Actions qui compile le projet Unreal, le prépare pour Windows et fabrique `CART3R_CITY_Setup.exe` avec Inno Setup.
+Le projet est désormais basé sur Godot 4. Le preset Windows se trouve dans `export_presets.cfg`.
 
-## Prérequis importants
-Unreal Engine n'est pas fourni par GitHub Actions. Il faut un runner Windows auto-hébergé (self-hosted) sur un PC disposant d'une installation Unreal Engine 5.4 et des composants C++ nécessaires.
+## Export local
+1. Installer Godot 4.4.
+2. Dans Godot : Éditeur > Gérer les modèles d'exportation.
+3. Installer les modèles correspondant à la version de Godot.
+4. Projet > Exporter > Windows Desktop.
+5. Exporter vers `Build/Windows/CART3R_CITY.exe`.
 
-1. Installe et configure un runner GitHub Actions pour ce dépôt.
-2. Ajoute au runner les labels `Windows`, `X64` et `unreal-engine`.
-3. Dans Settings > Secrets and variables > Actions > Variables, crée `UE_ROOT` avec le chemin du moteur, par exemple `C:\Program Files\Epic Games\UE_5.4`.
-4. Installe Inno Setup 6 et ajoute `ISCC.exe` au PATH (le workflow tente aussi de l'installer avec Chocolatey).
-5. Lance Actions > Build Windows installer.
+L'exécutable doit rester avec le fichier de données `.pck` généré par Godot. Pour distribuer le jeu, compresser ensemble l'exécutable et ce fichier.
 
-## Publier une Release
-Quand le build fonctionne, crée et pousse un tag versionné, par exemple `v0.1.0`. Le workflow compile et joint `CART3R_CITY_Setup.exe` à la GitHub Release correspondante.
-
-## État actuel du jeu
-Le dépôt est encore un prototype technique. Le pipeline d'installation ne transforme pas le prototype en jeu complet : une carte jouable, les ressources, les véhicules et le contenu doivent encore être développés. Le premier build peut échouer tant que le projet Unreal n'a pas de niveau de démarrage valide.
+## Publication
+Le workflow GitHub Actions est prévu pour produire l'archive Windows à partir d'un tag de version. Une archive de jeu n'est pas encore un installateur Windows avec assistant : l'installateur Setup.exe sera ajouté après validation du premier export jouable.

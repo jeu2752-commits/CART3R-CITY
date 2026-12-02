@@ -1,8 +1,14 @@
-# Feuille de route
-1. Construire le blocage de la ville originale.
-2. Finaliser les contrôles et interactions du personnage.
-3. Ajouter conduite, entrée/sortie des véhicules.
-4. Ajouter circulation et piétons.
-5. Créer missions, activités et sauvegardes.
-6. Développer CART3R MOD MANAGER.
-7. Étudier l'import de contenus GTA V uniquement lorsque les formats et licences l'autorisent.
+# Feuille de route CART3R CITY
+
+## Prototype Godot
+- [x] Projet Godot 4
+- [x] Personnage 3D et caméra troisième personne
+- [x] Ville procédurale de bâtiments simples
+- [ ] Contrôle de véhicule jouable
+- [ ] Première mission et objectifs
+- [ ] PNJ et circulation
+- [ ] Menu principal et sauvegarde
+- [ ] Gestionnaire de mods CART3R
+- [ ] Optimisation et export Windows
+
+Les contenus doivent être originaux ou utilisés avec une licence appropriée.

@@ -1,33 +1,31 @@
 # CART3R CITY
 
-Projet original de jeu en monde ouvert sous Unreal Engine 5, en français.
+**CART3R CITY** est un projet original de jeu 3D en monde ouvert, développé avec **Godot 4** et destiné à Windows.
 
-## Objectif
-Créer progressivement une expérience originale inspirée des jeux en monde ouvert : ville fictive inspirée de Los Santos, conduite, personnages, missions, circulation et système de mods.
+## Vision
+- Ville fictive originale inspirée des jeux de monde ouvert.
+- Caméra à la troisième personne.
+- Déplacements à pied et exploration.
+- Véhicules, missions, circulation et PNJ à développer.
+- Interface et documentation en français.
+- Architecture prévue pour accueillir des mods CART3R.
 
-## Inclus dans cette première base
-- Structure C++ Unreal Engine 5.4.
-- Personnage de base en troisième personne avec caméra.
-- Déplacements clavier et souris.
-- GameMode de départ.
-- Configuration des commandes.
-- Dossiers préparés pour la carte, les véhicules, les missions et les mods.
-- Documentation française du gestionnaire de mods.
+> Ce projet est indépendant. Il ne contient aucun fichier, code, carte ou contenu propriétaire de GTA V. Les mods GTA V ne sont pas directement compatibles : ils doivent être recréés ou adaptés avec autorisation.
 
-## Ouvrir le projet
-1. Installer Unreal Engine 5.4 (ou adapter le projet à une version UE5 compatible).
-2. Cloner ou télécharger ce dépôt.
-3. Ouvrir `CART3R_CITY.uproject`.
-4. Laisser Unreal générer les fichiers de projet et compiler les modules C++.
-5. Créer un niveau dans `Content/Maps`, ajouter un sol et une lumière, puis lancer Play.
+## Démarrer le prototype
+1. Installer Godot 4.4 ou une version 4.x compatible : https://godotengine.org/download/
+2. Télécharger ou cloner ce dépôt.
+3. Dans Godot, cliquer sur **Importer** et sélectionner `project.godot`.
+4. Ouvrir `Scenes/Main.tscn`, puis appuyer sur **F6** ou lancer le projet avec **F6/F5**.
 
-## Commandes prévues
-- W/A/S/D : déplacement
-- Souris : caméra
-- Espace : saut (à configurer dans les paramètres d'entrée du projet)
+## Commandes
+- Z/Q/S/D ou W/A/S/D : déplacement (selon la disposition clavier).
+- Souris : orienter la caméra.
+- Espace : saut.
+- Échap : libérer/reprendre la souris.
 
-## Mods
-Les mods natifs CART3R seront conçus sous forme de plugins Unreal Engine ou de packs de contenu. Les mods GTA V ne sont pas directement compatibles avec Unreal Engine : ils nécessitent une adaptation explicite, et certains formats ou scripts ne pourront pas être convertis. Aucun fichier propriétaire de Rockstar n'est inclus.
+## Génération Windows
+Le projet utilise un preset d'export Windows Desktop dans `export_presets.cfg`. L'exécutable final et ses fichiers de données doivent être exportés avec les modèles d'export Godot. Le workflow GitHub Actions prépare une archive Windows lors d'une publication versionnée.
 
 ## État
-Prototype technique de départ — ce dépôt ne contient pas encore une ville complète, des véhicules finis, des missions, des PNJ avancés ni un exécutable jouable prêt à distribuer.
+Prototype initial : déplacement 3D, caméra troisième personne et ville procédurale simple. Le monde ouvert complet, les véhicules avancés, les missions et le gestionnaire de mods restent à construire.

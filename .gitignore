@@ -1,8 +1,7 @@
-Binaries/
-DerivedDataCache/
-Intermediate/
-Saved/
-.vs/
-.vscode/
-*.sln
-*.log
+.godot/
+.import/
+Build/
+.export/
+*.tmp
+.DS_Store
+Thumbs.db
