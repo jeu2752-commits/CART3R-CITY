@@ -1,0 +1,73 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    # Unreal Engine must already be installed on this Windows runner.
+    # Configure a self-hosted runner with labels: self-hosted, Windows, X64, unreal-engine.
+    runs-on: [self-hosted, Windows, X64, unreal-engine]
+    env:
+      UE_ROOT: ${{ vars.UE_ROOT }}
+      PROJECT: CART3R_CITY.uproject
+      PACKAGE_DIR: ${{ github.workspace }}\Build\Windows
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Validate Unreal Engine installation
+        shell: pwsh
+        run: |
+          if (-not $env:UE_ROOT -or -not (Test-Path "$env:UE_ROOT\Engine\Build\BatchFiles\RunUAT.bat")) {
+            throw "Définis la variable de dépôt UE_ROOT vers le dossier Unreal Engine (ex. C:\\Program Files\\Epic Games\\UE_5.4)."
+          }
+          if (-not (Test-Path "$env:GITHUB_WORKSPACE\$env:PROJECT")) {
+            throw "Fichier projet introuvable."
+          }
+
+      - name: Build and package Windows game
+        shell: pwsh
+        run: |
+          $uat = Join-Path $env:UE_ROOT "Engine\Build\BatchFiles\RunUAT.bat"
+          & $uat BuildCookRun "-project=$env:GITHUB_WORKSPACE\$env:PROJECT" -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -archive "-archivedirectory=$env:PACKAGE_DIR"
+          if ($LASTEXITCODE -ne 0) { throw "BuildCookRun a échoué ($LASTEXITCODE)." }
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            choco install innosetup -y
+          }
+
+      - name: Create installer
+        shell: pwsh
+        run: |
+          $isccPath = (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source
+          if (-not $isccPath) { $isccPath = "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $isccPath)) { throw "Inno Setup (ISCC.exe) introuvable." }
+          & $isccPath "$env:GITHUB_WORKSPACE\Installer\CART3R_CITY.iss" "/DGameSource=$env:PACKAGE_DIR"
+          if ($LASTEXITCODE -ne 0) { throw "La création de l'installateur a échoué." }
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-CITY-Windows-Installer
+          path: Installer/Output/CART3R_CITY_Setup.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Installer/Output/CART3R_CITY_Setup.exe
+          generate_release_notes: true
