@@ -8,8 +8,25 @@ var camera_pivot: Node3D
 var camera: Camera3D
 
 func _ready() -> void:
+    _setup_controls()
     _build_player()
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _setup_controls() -> void:
+    _add_key_action("move_left", [KEY_A, KEY_Q])
+    _add_key_action("move_right", [KEY_D])
+    _add_key_action("move_forward", [KEY_W, KEY_Z])
+    _add_key_action("move_back", [KEY_S])
+    _add_key_action("jump", [KEY_SPACE])
+
+func _add_key_action(action: String, keys: Array) -> void:
+    if not InputMap.has_action(action):
+        InputMap.add_action(action)
+    for keycode in keys:
+        var event := InputEventKey.new()
+        event.physical_keycode = keycode
+        if not InputMap.action_has_event(action, event):
+            InputMap.action_add_event(action, event)
 
 func _build_player() -> void:
     var body_mesh := MeshInstance3D.new()

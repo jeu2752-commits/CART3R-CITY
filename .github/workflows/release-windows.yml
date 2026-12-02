@@ -1,0 +1,41 @@
+name: Build CART3R CITY for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Import project
+        run: godot --headless --editor --path . --import
+      - name: Export Windows build
+        run: |
+          mkdir -p Build/Windows
+          godot --headless --path . --export-release "Windows Desktop" Build/Windows/CART3R_CITY.exe
+      - name: Package Windows build
+        run: |
+          cd Build/Windows
+          zip -r ../../CART3R_CITY-Windows.zip .
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-CITY-Windows
+          path: CART3R_CITY-Windows.zip
+          if-no-files-found: error
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CART3R_CITY-Windows.zip
+          generate_release_notes: true
